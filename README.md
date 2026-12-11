@@ -180,5 +180,3 @@ Shri Vishnu Engineering College for Women
 **GitHub:** [VNihitha7](https://github.com/VNihitha7)
 
 ---
-
-\<p align="center">   \<strong>ShopMate\</strong>\<br/>   Simplifying the Online Shopping Experience. \</p>
