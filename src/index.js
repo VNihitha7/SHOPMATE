@@ -7,7 +7,7 @@ const express = require("express");
 const path = require("path");
 const bcrypt = require("bcrypt");
 const session = require("express-session");
-const collection = require("./config");
+const { collection, connectDB } = require("./config");
 
 const app = express();
 
@@ -30,7 +30,7 @@ app.set("view engine", "ejs");
 // Session Setup
 app.use(
     session({
-        secret: "secretKeyForSession",
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: true,
         cookie: { maxAge: 1000 * 60 * 30 }
@@ -299,12 +299,28 @@ app.get("/logout", (req, res) => {
 
 // ---------- SERVER ----------
 
-const port = process.env.PORT || 5000;
+// Test Route
 app.get("/test-route", (req, res) => {
     res.send("SHOPMATE SERVER AND ROUTES ARE WORKING");
 });
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-    console.log("Razorpay Key ID loaded:", !!process.env.RAZORPAY_KEY_ID);
-    console.log("Razorpay Secret loaded:", !!process.env.RAZORPAY_KEY_SECRET);
-});
+
+// Start Server After Database Connection
+const port = process.env.PORT || 5000;
+
+async function startServer() {
+    try {
+        await connectDB();
+
+        app.listen(port, "0.0.0.0", () => {
+            console.log(`Server running on port ${port}`);
+            console.log("Razorpay Key ID loaded:", !!process.env.RAZORPAY_KEY_ID);
+            console.log("Razorpay Secret loaded:", !!process.env.RAZORPAY_KEY_SECRET);
+        });
+
+    } catch (error) {
+        console.log("Server startup failed:", error.message);
+        process.exit(1);
+    }
+}
+
+startServer();

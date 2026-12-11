@@ -1,17 +1,25 @@
 
 const mongoose = require("mongoose");
+// MongoDB connection
+async function connectDB() {
+    try {
+        const mongoURI = process.env.mongodb;
 
-const connect = mongoose.connect(
-    "mongodb+srv://shopmate_user:nihitha2806shopmate@cluster0.1jmpx34.mongodb.net/Login-tut?compressors=zlib"
-);
+        if (!mongoURI) {
+            throw new Error("MongoDB URI is missing");
+        }
 
-connect.then(() => {
-    console.log("Database connected Successfully");
-})
-.catch((error) => {
-    console.log("Database cannot be connected", error);
-});
+        await mongoose.connect(mongoURI);
 
+        console.log("Database connected Successfully");
+
+    } catch (error) {
+        console.log("Database connection failed:", error.message);
+        throw error;
+    }
+}
+
+// User Schema
 const LoginSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -23,6 +31,10 @@ const LoginSchema = new mongoose.Schema({
     }
 });
 
-const collection = new mongoose.model("users", LoginSchema);
+// User Collection
+const collection = mongoose.model("users", LoginSchema);
 
-module.exports = collection;
+module.exports = {
+    collection,
+    connectDB
+};
