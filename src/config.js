@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 // MongoDB connection
 async function connectDB() {
     try {
-        const mongoURI = process.env.mongodb;
+        const mongoURI = process.env.MONGODB_URI;
 
         if (!mongoURI) {
             throw new Error("MongoDB URI is missing");
