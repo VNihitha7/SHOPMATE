@@ -174,8 +174,6 @@ This project demonstrates practical implementation of:
 ## Author
 
 **V. Nihitha**
-B.Tech, Computer Science and Engineering
-Shri Vishnu Engineering College for Women
 
 **GitHub:** [VNihitha7](https://github.com/VNihitha7)
 
