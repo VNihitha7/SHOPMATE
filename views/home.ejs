@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMate - The E-commerce Store</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body class="light">
+
+<header class="header">
+    <div class="header-left">
+        <a href="/home" class="logo">ShopMate</a>
+    </div>
+
+    <div class="search-bar-container">
+        <input type="text" placeholder="Search for products, brands & more" class="search-input">
+        <button class="search-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10.5 1.5a9 9 0 100 18 9 9 0 000-18zm7.53 14.89l5.06 5.06a1.5 1.5 0 01-2.12 2.12l-5.06-5.06a10.5 10.5 0 112.12-2.12z" />
+            </svg>
+        </button>
+    </div>
+
+    <a href="/signup" class="header-link">
+        <span>Hello, Sign in</span>
+        <strong>Account & Lists</strong>
+    </a>
+
+    <div class="header-link">
+        <span>Returns</span>
+        <strong>& Orders</strong>
+    </div>
+
+    <a href="/cart" class="cart-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.75 3.75a2.25 2.25 0 00-2.25-2.25H7.5a2.25 2.25 0 00-2.25 2.25v.24l-.19.98-2.67 11.23a2.25 2.25 0 002.2 2.68H20.1a2.25 2.25 0 002.2-2.68l-2.67-11.23-.19-.98V3.75zM12 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm-6.75-8.25V3.75a.75.75 0 01.75-.75h9a.75.75 0 01.75.75v6a.75.75 0 001.5 0V3.75a2.25 2.25 0 00-2.25-2.25H7.5A2.25 2.25 0 005.25 3.75v6a.75.75 0 001.5 0z" />
+        </svg>
+        <span class="cart-count">0</span>
+    </a>
+
+    <!-- Correct logout button -->
+    <a href="/logout" class="logout-btn">Logout</a>
+</header>
+
+<nav class="navbar">
+    <div class="navbar-link">All</div>
+    <div class="navbar-link">Fresh</div>
+    <div class="navbar-link">MX Player</div>
+    <div class="navbar-link">Sell</div>
+    <div class="navbar-link">BestSellers</div>
+    <div class="navbar-link">Today's Deals</div>
+    <div class="navbar-link">Mobiles</div>
+    <div class="navbar-link">New Realeases</div>
+    <div class="navbar-link">Customer Services</div>
+    <div class="navbar-link">Electronics</div>
+    <div class="navbar-link">Fashion</div>
+    <div class="navbar-link">Home & Kichen</div>
+    <div class="navbar-link">Books</div>
+    <div class="navbar-link">Computers</div>
+    <div class="navbar-link">Home decors</div>
+    <div class="navbar-link">Men</div>
+    <div class="navbar-link">Women</div>
+    <div class="navbar-link">Kids</div>
+    <div class="navbar-link">Gift Hampers</div>
+</nav>
+
+<main class="main-content">
+
+    <section class="banner-section">
+        <img src="https://img.freepik.com/premium-vector/flat-design-diwali-big-sale-banner-offer_664482-958.jpg"
+             alt="Biggest Prime Deals Banner" class="full-width-banner">
+    </section>
+
+    <section class="product-grid-section">
+        <div class="product-grid-card">
+            <h2>Great deals on appliances</h2>
+            <img src="https://m.media-amazon.com/images/I/71NZiryyhbL._SX679_.jpg" class="grid-img">
+            <a href="#">Shop now</a>
+        </div>
+        <div class="product-grid-card">
+            <h2>Fashion for Men</h2>
+            <img src="https://m.media-amazon.com/images/I/61O1VazAcFL._SX679_.jpg" class="grid-img">
+            <a href="#">Explore more</a>
+        </div>
+        <div class="product-grid-card">
+            <h2>Revamp your home</h2>
+            <img src="https://m.media-amazon.com/images/I/81Jpej4zc3L._AC_CR0%2C0%2C0%2C0_SX615_SY462_.jpg" class="grid-img">
+            <a href="#">See offers</a>
+        </div>
+        <div class="product-grid-card">
+            <h2>Women</h2>
+            <img src="https://m.media-amazon.com/images/I/61w5E6fPT0L._SX679_.jpg" class="grid-img">
+            <a href="#">Browse now</a>
+        </div>
+    </section>
+
+    <section class="products-carousel-section">
+        <h2>Trending Products</h2>
+        <div class="products-carousel" id="productsCarousel"></div>
+    </section>
+
+    <!-- -------------------- BRAND CAROUSEL FIXED -------------------- -->
+    <section class="brand-carousel-container">
+
+        <!-- Left Arrow -->
+        <button class="carousel-arrow left-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd"
+                      d="M12.53 16.293a1 1 0 01-1.414 0L6.707 10.707a1 1 0 010-1.414l4.41-4.41a1 1 0 011.414 1.414L8.414 10l4.116 4.116a1 1 0 010 1.414z"
+                      clip-rule="evenodd" />
+            </svg>
+        </button>
+
+        <!-- Brands List -->
+        <div class="brands-carousel" id="brandsCarousel">
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/e91e0e3d-e454-4137-ab99-97e7e755ec58._CR33,0,1433,750_SX920_CB1169409_QL70_.jpg">
+                <div class="brand-caption">Allen Solly</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/73c4226d-9fdf-4717-af8d-ceeb6a47a3b3._CR0,0,1200,628_SX920_CB1169409_QL70_.jpg">
+                <div class="brand-caption">ADRO</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/a9524e8b-5157-4a05-81d9-778eeab6a550._CR0,0,1200,628_SX920_CB1169409_QL70_.jpg">
+                <div class="brand-caption">BOLDFIT</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/00b5cf00-f03a-4dc8-91ad-460ca5bc82ce._CR28,0,1200,628_SX920_CB1169409_QL70_.png">
+                <div class="brand-caption">NOBERO</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/98b2691a-cddc-461f-be5b-c18301253ed6._CR0,0,1200,628_SX920_CB1169409_QL70_.png">
+                <div class="brand-caption">SYMBOL</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/e4e512ec-0f53-44d4-bbbc-51fe7005f951._CR0,206,2245,1176_SX920_CB1169409_QL70_.jpg">
+                <div class="brand-caption">DIVISIVE</div>
+            </div>
+            <div class="brand-item">
+                <img src="https://m.media-amazon.com/images/S/al-eu-726f4d26-7fdb/e7b97e41-00b9-418c-aa23-dd3bf8a51099._CR0,0,1200,628_SX920_CB1169409_QL70_.png">
+                <div class="brand-caption">REEBOK</div>
+            </div>
+        </div>
+
+        <!-- RIGHT ARROW (you were missing this) -->
+        <button class="carousel-arrow right-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12.53 16.293a1 1 0 01-1.414 0L6.707 10.707a1 1 0 010-1.414l4.41-4.41a1 1 0 011.414 1.414L8.414 10l4.116 4.116a1 1 0 010 1.414z" clip-rule="evenodd" />
+        </svg>
+    </button>
+
+    </section>
+    <!-- -------------------- END CAROUSEL -------------------- -->
+
+</main>
+
+<footer class="footer">
+    <div class="footer-back-to-top">
+        <a href="#top">Back to top</a>
+    </div>
+
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>Get to Know Us</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Releases</a>
+        </div>
+        <div class="footer-column">
+            <h4>Connect with Us</h4>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+        <div class="footer-column">
+            <h4>Make Money with Us</h4>
+            <a href="#">Sell on ShopMate</a>
+            <a href="#">Advertise Your Products</a>
+            <a href="#">ShopMate Pay</a>
+        </div>
+        <div class="footer-column">
+            <h4>Let Us Help You</h4>
+            <a href="#">Help</a>
+            <a href="#">Returns Centre</a>
+            <a href="#">COVID-19 and ShopMate</a>
+        </div>
+    </div>
+
+    <div class="footer-copyright">
+        <p>&copy; 2025 ShopMate, Inc. or its affiliates</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="./app.js"></script>
+
+</body>
+</html>

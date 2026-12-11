@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopMate</title>
+    <link rel="stylesheet" href="/style3.css">
+</head>
+<body>
+
+<header class="checkout-header">
+    <h1>ShopMate Checkout</h1>
+</header>
+
+<div class="checkout-container">
+
+    <!-- LEFT SECTION -->
+    <div class="checkout-left">
+
+        <!-- Address Section -->
+        <section class="checkout-box">
+            <h2>1. Delivery Address</h2>
+            <p><strong>Nihitha Velpuru</strong></p>
+            <p>Vijayawada, Andhra Pradesh - 520001</p>
+            <button class="change-btn">Change</button>
+        </section>
+
+        <!-- Payment Section -->
+        <section class="checkout-box">
+            <h2>2. Select a Payment Method</h2>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="upi">
+                <label>UPI (Google Pay / PhonePe / Paytm)</label>
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="card">
+                <label>Credit / Debit Card</label>
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="netbanking">
+                <label>Net Banking</label>
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="emi">
+                <label>EMI (Easy Installments)</label>
+            </div>
+
+            <div class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <label>Cash on Delivery</label>
+            </div>
+
+        </section>
+
+        <!-- Order Summary -->
+        <section class="checkout-box">
+            <h2>3. Review Items</h2>
+            <div class="review-item">
+                <img src="https://m.media-amazon.com/images/I/71NZiryyhbL._SX679_.jpg">
+                <div>
+                    <p>Premium Smart Washing Machine</p>
+                    <p class="price">₹19,999</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="checkout-right">
+        <div class="summary-box">
+            <h3>Order Summary</h3>
+            <p>Items: <span>₹19,999</span></p>
+            <p>Delivery: <span>FREE</span></p>
+            <hr>
+            <p class="total">Order Total: <span>₹19,999</span></p>
+
+            <button class="place-order-btn" id="payButton">
+    Pay ₹19,999
+</button>
+        </div>
+    </div>
+    
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("payButton").addEventListener("click", async function () {
+
+    const button = this;
+    button.disabled = true;
+
+    try {
+        console.log("ShopMate: Creating payment order...");
+
+        // Step 1: Create Razorpay order
+        const response = await fetch("/create-order", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({})
+        });
+
+        // Read the server response
+        const responseText = await response.text();
+
+        console.log("Server status:", response.status);
+        console.log("Server response:", responseText);
+
+        let order;
+
+        try {
+            order = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error("Server returned an invalid response: " + responseText);
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                order.error || order.message || "Order creation failed"
+            );
+        }
+
+        if (!order.orderId || !order.key) {
+            throw new Error("Razorpay order ID or Key ID is missing");
+        }
+
+        console.log("Order created:", order.orderId);
+
+        // Step 2: Open Razorpay Checkout
+        const options = {
+            key: order.key,
+            amount: order.amount,
+            currency: order.currency,
+            name: "ShopMate",
+            description: "Shopping Payment",
+            order_id: order.orderId,
+
+            handler: async function (payment) {
+
+                try {
+                    console.log("Verifying payment...");
+
+                    const verify = await fetch("/verify-payment", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        credentials: "same-origin",
+                        body: JSON.stringify(payment)
+                    });
+
+                    const result = await verify.json();
+
+                    if (verify.ok && result.success) {
+                        window.location.href = "/payment-success";
+                    } else {
+                        alert(result.message || "Payment verification failed");
+                    }
+
+                } catch (error) {
+                    console.error("Verification error:", error);
+                    alert("Unable to verify payment. Please contact support.");
+                }
+            },
+
+            theme: {
+                color: "#2874f0"
+            }
+        };
+
+        const rzp = new Razorpay(options);
+
+        rzp.on("payment.failed", function (response) {
+            console.error("Razorpay payment failed:", response.error);
+            alert(
+                response.error.description ||
+                "Payment failed. Please try again."
+            );
+        });
+
+        rzp.open();
+
+    } catch (error) {
+        console.error("SHOPMATE PAYMENT ERROR:", error);
+        alert(error.message || "Something went wrong!");
+    } finally {
+        button.disabled = false;
+    }
+});
+</script>
+</body>
+</html>
